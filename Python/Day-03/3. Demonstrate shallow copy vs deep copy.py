@@ -26,3 +26,4 @@ print(f"c: {c}")
 
 c[0].append(10)
 print(f"c: {c}")
+print(f"a: {a}")
