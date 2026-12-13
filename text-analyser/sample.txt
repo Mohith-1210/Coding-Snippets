@@ -1,0 +1,11 @@
+
+The quick brown fox jumps over the lazy dog.
+The fox is quick, and the dog is lazy.
+Python makes text analysis simple and useful.
+Text analysis helps us understand words in text.
+The quick brown fox appears again.
+
+Words can repeat, and repeated words affect counts.
+A good analyser counts lines, words, and common words.
+Python is useful for learning Python programming.
+Clean text makes word counting more reliable.
