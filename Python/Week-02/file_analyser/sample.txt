@@ -1,0 +1,6 @@
+Apple
+banana
+cat
+dog
+element
+furniture
