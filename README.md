@@ -1,6 +1,6 @@
 # Coding Snippets
 
-Small Python exercises and projects I build while learning backend software engineering.
+Small Python exercises, DSA solutions and projects I build while learning backend software engineering.
 
 I am following a 16-week plan (Nov 30, 2026 to Mar 21, 2027) and share my progress every Sunday.
 
@@ -14,16 +14,33 @@ Run commands from the repository root.
 python "Python/Week-01/Day-01/1. Reverse a list.py"
 ```
 
+**Run a DSA solution:**
+
+```bash
+g++ DSA/Week-02/3_sum.cpp -o solution
+./solution
+```
+
+On Windows PowerShell, run the compiled program using:
+
+```powershell
+.\solution.exe
+```
+
 **Run the Text Analyser:**
 
 ```bash
-python text-analyser/analyser.py
+python text-analyser/analyser.py text-analyser/sample.txt
 ```
 
 ## Folder Structure
 
 ```text
 Coding-Snippets/
+│
+├── DSA/
+│   ├── Week-01/
+│   └── Week-02/
 │
 ├── Python/
 │   ├── Week-01/
@@ -38,19 +55,49 @@ Coding-Snippets/
 │       ├── Day-01/
 │       ├── Day-02/
 │       ├── Day-03/
-│       ├── Day-04/
-│       └── file_analyser/
+│       └── Day-04/
 │
 ├── text-analyser/
 │   ├── analyser.py
-│   └── sample.txt
+│   ├── test_analyser.py
+│   ├── sample.txt
+│   ├── empty.txt
+│   └── one_line.txt
 │
 └── README.md
 ```
 
-Each daily folder contains exercises related to the topics studied that day.
+## DSA
 
-## Exercises
+C++ solutions to Data Structures and Algorithms problems, organized by week.
+
+### Week 1
+
+| # | Problem | File | What it does |
+|---|---|---|---|
+| 1 | Contains Duplicate | `DSA/Week-01/contains_duplicate.cpp` | Checks whether an array contains duplicate elements |
+| 2 | Group Anagrams | `DSA/Week-01/group_anagrams` | Groups words that are anagrams |
+| 3 | Longest Consecutive Sequence | `DSA/Week-01/longest_consecutive_sequence` | Finds the longest consecutive number sequence |
+| 4 | Move Zeroes | `DSA/Week-01/move_zeroes.cpp` | Moves zeroes to the end while maintaining the order of other elements |
+| 5 | Product of Array Except Self | `DSA/Week-01/product_of_array_except_self.cpp` | Calculates products excluding the current element |
+| 6 | Two Sum | `DSA/Week-01/two_sum.cpp` | Finds two elements that add up to a target |
+| 7 | Valid Anagram | `DSA/Week-01/valid_anagram.cpp` | Checks whether two strings are anagrams |
+
+### Week 2
+
+| # | Problem | File | What it does |
+|---|---|---|---|
+| 1 | 3Sum | `DSA/Week-02/3_sum.cpp` | Finds unique triplets whose sum is zero |
+| 2 | Best Time to Buy and Sell Stock | `DSA/Week-02/best_time_to_buy_and_sell_stock.cpp` | Finds the maximum profit from one buy and one sell |
+| 3 | Container With Most Water | `DSA/Week-02/container_with_most_water.cpp` | Finds the maximum water a container can hold |
+| 4 | Longest Substring Without Repeating Characters | `DSA/Week-02/longest_substring_without_repeating_characters.cpp` | Finds the longest substring without repeated characters |
+| 5 | Maximum Subarray Sum | `DSA/Week-02/maximum_subarray_sum.cpp` | Finds the maximum sum of a contiguous subarray |
+| 6 | Subarray Sum Equals K | `DSA/Week-02/subarray_sum_equals_k.cpp` | Counts subarrays whose sum equals a target |
+| 7 | Valid Palindrome | `DSA/Week-02/valid_palindrome.cpp` | Checks whether a string is a palindrome |
+
+## Python Exercises
+
+Python exercises covering fundamentals, data structures, problem-solving and programming techniques.
 
 ### Week 1
 
@@ -103,10 +150,12 @@ Each daily folder contains exercises related to the topics studied that day.
 
 | Project | Topics | What it does |
 |---|---|---|
-| Text Analyser | File handling, functions, dictionaries, sorting | Reads a text file, counts lines and words, and displays the five most common words |
+| Text Analyser | argparse, file handling, functions, dictionaries, sorting, input validation, assertions | Analyses a text file, counts lines and words, and displays the most common words |
 
 ## Progress
 
-- Week 1: Lists, tuples, sets, dictionaries, slicing, copying and sorting records.
-- Week 2: String operations, looping techniques, functions and comprehensions.
-- Text Analyser: Building a text analysis program using file handling, functions and dictionaries.
+- **DSA – Week 1:** Arrays, hashing and basic problem-solving.
+- **DSA – Week 2:** Two pointers, sliding window, prefix sums and array techniques.
+- **Python – Week 1:** Lists, tuples, sets, dictionaries, slicing, copying and sorting records.
+- **Python – Week 2:** String operations, looping techniques, functions and comprehensions.
+- **Project:** Text Analyser – file handling, command-line arguments, input validation and basic testing.
