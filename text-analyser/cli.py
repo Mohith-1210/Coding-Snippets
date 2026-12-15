@@ -27,21 +27,31 @@ def main():
     if args.top < 1:
         parser.error("--top must be 1 or more")
 
-    path = Path(args.path)
-
-    if not path.exists():
-        sys.exit(f"Error: file not found: {args.path}")
-
-    if not path.is_file():
-        sys.exit(f"Error: not a file: {args.path}")
-
     try:
+        path = Path(args.path)
+
+        if not path.exists():
+            sys.exit(f"Error: file not found: {args.path}")
+
+        if not path.is_file():
+            sys.exit(f"Error: not a file: {args.path}")
+
         lines = read_lines(path)
+
+        if not any(line.strip() for line in lines):
+            raise ValueError("file is empty")
+
     except UnicodeDecodeError:
         sys.exit("Error: file is not readable text")
 
-    if not any(line.strip() for line in lines):
-        sys.exit("Error: file is empty")
+    except FileNotFoundError as error:
+        sys.exit(f"Error: {error}")
+
+    except PermissionError:
+        sys.exit("Error: Permission denied")
+
+    except ValueError as error:
+        sys.exit(f"Error: {error}")
 
     total_lines = count_lines(lines)
 
