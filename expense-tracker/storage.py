@@ -1,11 +1,21 @@
 import json
 from pathlib import Path
+from typing import TypedDict
 
 DATA_FILE = Path(__file__).parent / "expenses.json"
 
 
-def load_expenses():
-    """Read expenses from JSON file"""
+class Expense(TypedDict):
+    id: int
+    title: str
+    amount: float
+    category: str
+    date: str
+    note: str
+
+
+def load_expenses() -> list[Expense]:
+    """Read expenses from the JSON file."""
     if not DATA_FILE.exists():
         return []
 
@@ -18,9 +28,8 @@ def load_expenses():
     return data["expenses"]
 
 
-def save_expenses(expenses):
-    """Save expenses in to the JSON file."""
-
+def save_expenses(expenses: list[Expense]) -> None:
+    """Save expenses to the JSON file."""
     data = {"expenses": expenses}
 
     with DATA_FILE.open("w", encoding="utf-8") as file:

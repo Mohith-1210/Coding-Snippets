@@ -1,12 +1,26 @@
 import argparse
 import json
+import logging
 import sys
 from datetime import date, datetime
+from pathlib import Path
 
-from storage import load_expenses, save_expenses
+from storage import Expense, load_expenses, save_expenses
+
+# Configure logging
+LOG_FILE = Path(__file__).parent / "expense_tracker.log"
+
+logging.basicConfig(
+    filename=LOG_FILE,
+    level=logging.ERROR,
+    encoding="utf-8",
+    format="%(asctime)s - %(levelname)s - %(message)s",
+)
+
+logger = logging.getLogger(__name__)
 
 
-def add_expense(args):
+def add_expense(args: argparse.Namespace) -> None:
     """Add a new expense."""
     if args.amount <= 0:
         raise ValueError("Amount must be greater than zero")
@@ -16,13 +30,13 @@ def add_expense(args):
     try:
         datetime.strptime(expense_date, "%Y-%m-%d")
     except ValueError:
-        raise ValueError("Date must be in YYYY-MM-DD format")
+        raise ValueError("Date must be in YYYY-MM-DD format") from None
 
     expenses = load_expenses()
 
     new_id = max((expense["id"] for expense in expenses), default=0) + 1
 
-    expense = {
+    expense: Expense = {
         "id": new_id,
         "title": args.title,
         "amount": args.amount,
@@ -37,7 +51,7 @@ def add_expense(args):
     print(f"Expense added successfully! ID: {new_id}")
 
 
-def list_expenses(args):
+def list_expenses(args: argparse.Namespace) -> None:
     """Display all expenses."""
     expenses = load_expenses()
 
@@ -50,13 +64,15 @@ def list_expenses(args):
 
     for expense in expenses:
         print(
-            f"ID: {expense['id']} | {expense['title']} | Rs.{expense['amount']:.2f} | {expense['category']} | {expense['date']}"
+            f"ID: {expense['id']} | {expense['title']} | "
+            f"Rs.{expense['amount']:.2f} | {expense['category']} | "
+            f"{expense['date']}"
         )
 
     print("-" * 65)
 
 
-def show_summary(args):
+def show_summary(args: argparse.Namespace) -> None:
     """Display total spending and category-wise spending."""
     expenses = load_expenses()
 
@@ -64,8 +80,8 @@ def show_summary(args):
         print("No expenses to summarize.")
         return
 
-    total = 0
-    categories = {}
+    total: float = 0
+    categories: dict[str, float] = {}
 
     for expense in expenses:
         amount = expense["amount"]
@@ -85,7 +101,7 @@ def show_summary(args):
         print(f"{category}: Rs.{amount:.2f}")
 
 
-def delete_expense(args):
+def delete_expense(args: argparse.Namespace) -> None:
     """Delete an expense using its ID."""
     expenses = load_expenses()
 
@@ -100,7 +116,7 @@ def delete_expense(args):
     print(f"Expense {args.id} deleted successfully!")
 
 
-def main():
+def main() -> None:
     """Parse commands and run the appropriate operation."""
     parser = argparse.ArgumentParser(
         description="A simple command-line expense tracker."
@@ -112,13 +128,9 @@ def main():
     add_parser = subparsers.add_parser("add", help="Add a new expense")
 
     add_parser.add_argument("--title", required=True, help="Expense title")
-
     add_parser.add_argument("--amount", required=True, type=float, help="Amount spent")
-
     add_parser.add_argument("--category", required=True, help="Expense category")
-
     add_parser.add_argument("--date", help="Expense date in YYYY-MM-DD format")
-
     add_parser.add_argument("--note", default="", help="Additional note")
 
     # List command
@@ -129,7 +141,6 @@ def main():
 
     # Delete command
     delete_parser = subparsers.add_parser("delete", help="Delete an expense")
-
     delete_parser.add_argument(
         "--id", required=True, type=int, help="ID of the expense"
     )
@@ -150,13 +161,16 @@ def main():
             delete_expense(args)
 
     except json.JSONDecodeError:
-        sys.exit("Error: Invalid JSON data in expenses.json")
+        logger.exception("Invalid JSON data in expenses.json")
+        sys.exit("An error occurred. Check expense_tracker.log")
 
-    except OSError as error:
-        sys.exit(f"File error: {error}")
+    except OSError:
+        logger.exception("File operation failed")
+        sys.exit("A file error occurred. Check expense_tracker.log")
 
-    except ValueError as error:
-        sys.exit(f"Error: {error}")
+    except (ValueError, TypeError):
+        logger.exception("Invalid expense data or input")
+        sys.exit("An error occurred. Check expense_tracker.log")
 
 
 if __name__ == "__main__":

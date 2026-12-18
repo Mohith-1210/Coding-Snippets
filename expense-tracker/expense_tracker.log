@@ -1,0 +1,8 @@
+2026-12-18 19:45:15,219 - ERROR - Invalid expense data or input
+Traceback (most recent call last):
+  File "C:\Users\mohit\Downloads\Coding Snippets\expense-tracker\cli.py", line 152, in main
+    add_expense(args)
+    ~~~~~~~~~~~^^^^^^
+  File "C:\Users\mohit\Downloads\Coding Snippets\expense-tracker\cli.py", line 26, in add_expense
+    raise ValueError("Amount must be greater than zero")
+ValueError: Amount must be greater than zero
