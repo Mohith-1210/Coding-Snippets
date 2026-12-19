@@ -34,16 +34,16 @@ def add_expense(args: argparse.Namespace) -> None:
 
     expenses = load_expenses()
 
-    new_id = max((expense["id"] for expense in expenses), default=0) + 1
+    new_id = max((expense.id for expense in expenses), default=0) + 1
 
-    expense: Expense = {
-        "id": new_id,
-        "title": args.title,
-        "amount": args.amount,
-        "category": args.category,
-        "date": expense_date,
-        "note": args.note,
-    }
+    expense = Expense(
+        id=new_id,
+        title=args.title,
+        amount=args.amount,
+        category=args.category,
+        date=expense_date,
+        note=args.note,
+    )
 
     expenses.append(expense)
     save_expenses(expenses)
@@ -64,9 +64,9 @@ def list_expenses(args: argparse.Namespace) -> None:
 
     for expense in expenses:
         print(
-            f"ID: {expense['id']} | {expense['title']} | "
-            f"Rs.{expense['amount']:.2f} | {expense['category']} | "
-            f"{expense['date']}"
+            f"ID: {expense.id} | {expense.title} | "
+            f"Rs.{expense.amount:.2f} | {expense.category} | "
+            f"{expense.date}"
         )
 
     print("-" * 65)
@@ -84,8 +84,8 @@ def show_summary(args: argparse.Namespace) -> None:
     categories: dict[str, float] = {}
 
     for expense in expenses:
-        amount = expense["amount"]
-        category = expense["category"]
+        amount = expense.amount
+        category = expense.category
 
         total += amount
         categories[category] = categories.get(category, 0) + amount
@@ -105,7 +105,7 @@ def delete_expense(args: argparse.Namespace) -> None:
     """Delete an expense using its ID."""
     expenses = load_expenses()
 
-    updated_expenses = [expense for expense in expenses if expense["id"] != args.id]
+    updated_expenses = [expense for expense in expenses if expense.id != args.id]
 
     if len(updated_expenses) == len(expenses):
         print(f"No expense found with ID {args.id}")

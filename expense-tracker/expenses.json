@@ -15,6 +15,22 @@
             "category": "Food",
             "date": "2026-12-18",
             "note": ""
+        },
+        {
+            "id": 4,
+            "title": "Lunch",
+            "amount": 150.0,
+            "category": "Food",
+            "date": "2026-12-19",
+            "note": ""
+        },
+        {
+            "id": 5,
+            "title": "Bus",
+            "amount": 40.0,
+            "category": "Travel",
+            "date": "2026-12-19",
+            "note": ""
         }
     ]
 }

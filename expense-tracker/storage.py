@@ -1,17 +1,18 @@
 import json
+from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import TypedDict
 
 DATA_FILE = Path(__file__).parent / "expenses.json"
 
 
-class Expense(TypedDict):
+@dataclass
+class Expense:
     id: int
     title: str
     amount: float
     category: str
     date: str
-    note: str
+    note: str = ""
 
 
 def load_expenses() -> list[Expense]:
@@ -25,12 +26,12 @@ def load_expenses() -> list[Expense]:
     if not isinstance(data, dict) or not isinstance(data.get("expenses"), list):
         raise TypeError("Invalid expense data format.")
 
-    return data["expenses"]
+    return [Expense(**item) for item in data["expenses"]]
 
 
 def save_expenses(expenses: list[Expense]) -> None:
     """Save expenses to the JSON file."""
-    data = {"expenses": expenses}
+    data = {"expenses": [asdict(expense) for expense in expenses]}
 
     with DATA_FILE.open("w", encoding="utf-8") as file:
         json.dump(data, file, indent=4)
