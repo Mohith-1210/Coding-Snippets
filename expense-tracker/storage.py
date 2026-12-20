@@ -1,18 +1,10 @@
 import json
-from dataclasses import asdict, dataclass
+from dataclasses import asdict
 from pathlib import Path
 
+from models import Expense
+
 DATA_FILE = Path(__file__).parent / "expenses.json"
-
-
-@dataclass
-class Expense:
-    id: int
-    title: str
-    amount: float
-    category: str
-    date: str
-    note: str = ""
 
 
 def load_expenses() -> list[Expense]:

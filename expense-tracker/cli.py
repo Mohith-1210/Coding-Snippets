@@ -5,7 +5,8 @@ import sys
 from datetime import date, datetime
 from pathlib import Path
 
-from storage import Expense, load_expenses, save_expenses
+from models import Expense
+from storage import load_expenses, save_expenses
 
 # Configure logging
 LOG_FILE = Path(__file__).parent / "expense_tracker.log"
