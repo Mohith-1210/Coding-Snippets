@@ -22,15 +22,18 @@ logger = logging.getLogger(__name__)
 
 def add_expense(args: argparse.Namespace) -> None:
     """Add a new expense."""
+    if not args.title.strip():
+        raise ValueError("Title cannot be empty.")
+
     if args.amount <= 0:
-        raise ValueError("Amount must be greater than zero")
+        raise ValueError("Amount must be greater than zero.")
 
     expense_date = args.date or date.today().isoformat()
 
     try:
         datetime.strptime(expense_date, "%Y-%m-%d")
     except ValueError:
-        raise ValueError("Date must be in YYYY-MM-DD format") from None
+        raise ValueError("Date must be in YYYY-MM-DD format.") from None
 
     expenses = load_expenses()
 
@@ -38,7 +41,7 @@ def add_expense(args: argparse.Namespace) -> None:
 
     expense = Expense(
         id=new_id,
-        title=args.title,
+        title=args.title.strip(),
         amount=args.amount,
         category=args.category,
         date=expense_date,

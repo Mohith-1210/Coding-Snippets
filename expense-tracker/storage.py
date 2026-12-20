@@ -26,6 +26,9 @@ def load_expenses() -> list[Expense]:
     if not isinstance(data, dict) or not isinstance(data.get("expenses"), list):
         raise TypeError("Invalid expense data format.")
 
+    if not all(isinstance(item, dict) for item in data["expenses"]):
+        raise TypeError("Each expense must be a dictionary.")
+
     return [Expense(**item) for item in data["expenses"]]
 
 
