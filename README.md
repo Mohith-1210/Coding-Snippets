@@ -73,6 +73,18 @@ C++ solutions to LeetCode problems, organized by week.
 | 20 | Search in Rotated Sorted Array | `search-in-rotated-sorted-array.cpp` |
 | 21 | Search Insert Position | `search-insertion-position.cpp` |
 
+### Week 4: Linked Lists and Stacks
+
+| # | Problem | File |
+|---|---|---|
+| 22 | Daily Temperatures | `daily-temperatures.cpp` |
+| 23 | Linked List Cycle II | `linked-list-cycle-ii.cpp` |
+| 24 | Linked List Cycle | `linked-list-cycle.cpp` |
+| 25 | Merge Two Sorted Lists | `merge-two-sorted-lists.cpp` |
+| 26 | Middle of the Linked List | `middle-of-the-linked-list.cpp` |
+| 27 | Reverse Linked List | `reverse-linked-list.cpp` |
+| 28 | Valid Parentheses | `valid-parentheses.cpp` |
+
 ## Python Exercises
 
 ### Week 1
@@ -89,6 +101,13 @@ C++ solutions to LeetCode problems, organized by week.
 
 - **Topics:** JSON storage, file handling with `pathlib`, input validation, error handling, logging, modules, dataclasses, type hints, and tooling with Pyright, Ruff and uv.
 - **What I did:** learned these concepts and applied them by building and improving the Expense Tracker CLI.
+
+## Developer Tools and SQL
+
+### Week 4
+
+- **Topics:** Git (init, add, commit, status, log, diff, `.gitignore`, branching, merging and pull requests), the Linux terminal (navigation, files, `grep`, `find`, environment variables and processes), and SQL (`SELECT`, `WHERE`, `ORDER BY`, aggregate functions with `GROUP BY`, and `JOIN`).
+- **What I did:** practised Git on a practice repository with small, clear commits, branches and merges; wrote my own notes on Linux commands; and solved beginner SQL exercises on pgexercises, saving the queries in an `.sql` file. The files are in the `Week-04` folder.
 
 ## Projects
 
@@ -109,7 +128,9 @@ A command-line application for recording and managing daily expenses. It support
 - **DSA – Week 1:** Arrays, hashing and basic problem-solving.
 - **DSA – Week 2:** Two pointers, sliding window, prefix sums and array techniques.
 - **DSA – Week 3:** Binary search, rotated arrays, binary search on the answer and merging sorted arrays.
+- **DSA – Week 4:** Linked lists (reversal, merging, cycle detection with slow and fast pointers) and the monotonic stack.
 - **Python – Week 1:** Lists, tuples, sets, dictionaries, slicing, copying and sorting records.
 - **Python – Week 2:** String operations, looping techniques, functions and comprehensions.
 - **Python – Week 3:** JSON, file handling, input validation, error handling, logging, dataclasses and type hints.
+- **Developer tools – Week 4:** Git workflows, the Linux terminal and introductory SQL.
 - **Projects:** Text Analyser (file handling, command-line arguments, input validation, basic testing) and Expense Tracker CLI (modular design, JSON persistence, logging, static type checking).
