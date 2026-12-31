@@ -8,4 +8,4 @@ CREATE TABLE(
     password_hash NOT NULL 
         CONSTRAINT password_not_null CHECK (CHAR_LENGTH(password_hash) > 0)
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-)
+);

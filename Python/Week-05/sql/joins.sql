@@ -20,7 +20,7 @@ SELECT p.id AS project_id, p.name AS project_name
 FROM projects p
 LEFT JOIN tasks t ON t.project_id = p.id
 WHERE t.id IS NULL
-ORDER BY p.id
+ORDER BY p.id;
 
 -- 4. 3-Table INNER JOIN: Every task with its project name and owner's email
 -- (Chain: tasks -> projects -> users)
@@ -28,7 +28,7 @@ SELECT t.id AS task_id, t.tile, t.status, p.name AS project_name, u.email AS use
 FROM tasks t
 INNER JOIN projects p ON p.id = t.project_id
 INNER JOIN users u ON p.owner_id = u.id
-ORDER BY t.id
+ORDER BY t.id;
 
 -- 5. 3-Table INNER JOIN + WHERE: All 'todo' tasks for one specific user, sorted by due date
 SELECT t.id AS task_id, t.title, t.priority, t.due_at, p.name AS project_name
@@ -36,4 +36,4 @@ FROM tasks t
 INNER JOIN projects p ON t.project_id = p.id
 INNER JOIN users u ON u.id = p.owner_id
 WHERE u.email = "mohith@example.com" AND t.status = 'todo'
-ORDER BY t.due_at ASC, t.id ASC
+ORDER BY t.due_at ASC, t.id ASC;
